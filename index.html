@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Интерактивный брендбук · Бердянск</title>
+  <meta
+    name="description"
+    content="Интерактивный учебный брендбук-конструктор: бриф, цветовые палитры, кириллическая типографика, макеты и печать в PDF."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Golos+Text:wght@400;600;700&family=Unbounded:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./css/common.css" />
+</head>
+<body>
+  <a class="skip-link no-print" href="#main-content">Перейти к содержанию</a>
+
+  <div id="file-protocol-warning" class="alert-banner no-print" role="alert" hidden>
+    Вы открыли <code>index.html</code> напрямую с диска (<code>file://</code>). Браузер блокирует ES-модули в таком режиме, поэтому кнопки не сработают. Запустите проект через <strong>Live Server</strong> в VS Code или командой <code>python3 -m http.server 8080</code> и откройте <code>http://localhost:8080</code>.
+  </div>
+
+  <div id="storage-warning" class="alert-banner no-print" role="alert" hidden></div>
+
+  <header class="site-header no-print">
+    <div class="container header-inner">
+      <a class="brand-mark" href="#brief">
+        <span class="brand-mark-dot" aria-hidden="true"></span>
+        <span>Brandbook Studio</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Разделы брендбука">
+        <a href="#brief" class="is-active">1. Бриф</a>
+        <a href="#color">2. Цвет</a>
+        <a href="#typography">3. Типографика</a>
+        <a href="#output">4. Макеты и PDF</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-outline" data-action="reset-demo">
+          Сбросить к демо
+        </button>
+        <button type="button" class="btn btn-primary" data-action="print-pdf">
+          Печать / PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="storage-bar no-print" aria-live="polite">
+    <div class="container storage-bar-inner">
+      <span id="save-status" class="storage-status-text">Загрузка конструктора…</span>
+      <span>
+        Настройки сохраняются только в этом браузере (<code>localStorage</code>): сайт не отправляет данные на сервер, а ссылка не передаёт изменения другому человеку.
+      </span>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <section id="brief" class="section-block no-print" aria-labelledby="brief-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Раздел 01 · Бриф и первый экран</span>
+          <h1 id="brief-heading" class="section-title">Характер бренда и живой конструктор</h1>
+          <p class="section-lead">
+            Попробуйте изменить название, слоган или описание бренда — все примеры, макеты и итоговый брендбук обновляются мгновенно.
+          </p>
+        </div>
+
+        <div class="hero-grid">
+          <div class="hero-showcase" aria-live="polite">
+            <span class="section-kicker">Текущий образ бренда</span>
+            <p id="hero-brand-name" class="hero-brand-title">Бердянск</p>
+            <p id="hero-brand-slogan" class="hero-brand-slogan">Море ближе, чем кажется</p>
+            <div id="hero-character-tags" class="pill-list" aria-label="Ключевые черты характера"></div>
+            <div class="hero-cta-row">
+              <a class="btn btn-primary" href="#color">Настроить палитру →</a>
+              <a class="btn btn-outline" href="#output">К макетам и PDF</a>
+            </div>
+          </div>
+
+          <form class="brief-form" novalidate onsubmit="return false;">
+            <div class="form-field">
+              <label for="field-name">
+                Название бренда <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <input
+                id="field-name"
+                name="name"
+                type="text"
+                required
+                maxlength="80"
+                autocomplete="off"
+                aria-describedby="error-name"
+              />
+              <p id="error-name" class="field-error" role="alert" hidden></p>
+            </div>
+
+            <div class="form-field">
+              <label for="field-slogan">
+                Слоган <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <input
+                id="field-slogan"
+                name="slogan"
+                type="text"
+                required
+                maxlength="120"
+                autocomplete="off"
+                aria-describedby="error-slogan"
+              />
+              <p id="error-slogan" class="field-error" role="alert" hidden></p>
+            </div>
+
+            <div class="form-field">
+              <label for="field-audience">Целевая аудитория</label>
+              <textarea id="field-audience" name="audience" rows="2" maxlength="280"></textarea>
+            </div>
+
+            <div class="form-field">
+              <label for="field-goal">Цель бренда</label>
+              <textarea id="field-goal" name="goal" rows="2" maxlength="280"></textarea>
+            </div>
+
+            <div class="form-field">
+              <label for="field-character">Характер бренда (3 слова через запятую)</label>
+              <input id="field-character" name="character" type="text" maxlength="100" />
+              <p class="field-hint">Отражается в тегах первого экрана, на постере и в итоговом брендбуке.</p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="color" class="section-block no-print" aria-labelledby="color-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Раздел 02 · Цвет и контраст</span>
+          <h2 id="color-heading" class="section-title">Фирменные палитры</h2>
+          <p class="section-lead">
+            Четыре согласованные палитры с проверенной читаемостью (WCAG AA/AAA). Выбор сразу меняет фон, текст, акценты и оба макета.
+          </p>
+        </div>
+
+        <div id="palette-grid" class="palette-grid" role="group" aria-label="Выбор цветовой палитры"></div>
+
+        <div class="color-preview-grid">
+          <div id="color-sample-card" class="color-sample-card">
+            <span id="color-sample-badge" class="color-sample-badge">Азовский кобальт</span>
+            <h3 id="color-sample-title">Бердянск — Море ближе, чем кажется</h3>
+            <p id="color-sample-body">
+              Пример сочетания фона, текста и кнопок в интерфейсе.
+            </p>
+            <div class="sample-actions">
+              <button id="color-sample-btn-primary" type="button" class="btn">Основное действие</button>
+              <button id="color-sample-btn-ghost" type="button" class="btn">Вторичная кнопка</button>
+            </div>
+            <p id="color-sample-feedback" class="sample-feedback" aria-live="polite"></p>
+          </div>
+
+          <div class="token-panel">
+            <h3>Коды выбранной палитры (HEX и RGB)</h3>
+            <div id="color-token-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="typography" class="section-block no-print" aria-labelledby="typography-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Раздел 03 · Типографика</span>
+          <h2 id="typography-heading" class="section-title">Кириллические шрифты и живой набор</h2>
+          <p class="section-lead">
+            Выберите гарнитуру, размер и насыщенность. Настройки применяются и к текстовой пробе, и к учебным макетам.
+          </p>
+        </div>
+
+        <div id="font-grid" class="font-grid" role="group" aria-label="Выбор шрифта"></div>
+
+        <div class="typography-workspace">
+          <div class="type-controls">
+            <div class="form-field">
+              <label for="field-preview-text">Текст для пробы шрифта</label>
+              <textarea id="field-preview-text" rows="3" maxlength="200"></textarea>
+            </div>
+
+            <div class="form-field">
+              <div class="range-header">
+                <label for="field-font-size">Размер шрифта</label>
+                <output id="font-size-output" class="range-value" for="field-font-size">32 px</output>
+              </div>
+              <input
+                id="field-font-size"
+                type="range"
+                min="20"
+                max="56"
+                step="2"
+                value="32"
+              />
+            </div>
+
+            <div class="form-field">
+              <span id="weight-label" style="font-weight: 600; font-size: 0.94rem;">Насыщенность</span>
+              <div
+                id="font-weight-group"
+                class="chip-group"
+                role="group"
+                aria-labelledby="weight-label"
+              ></div>
+            </div>
+          </div>
+
+          <div class="type-specimen" aria-live="polite">
+            <div id="type-specimen-meta" class="specimen-meta"></div>
+            <p id="type-specimen-text" class="specimen-output"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="output" class="section-block" aria-labelledby="output-heading">
+      <div class="container">
+        <div class="output-controls-block no-print">
+          <div class="section-header">
+            <span class="section-kicker">Раздел 04 · Применение и печать</span>
+            <h2 id="output-heading" class="section-title">Макеты и итоговый брендбук</h2>
+            <p class="section-lead">
+              Переключайте композицию между редакционной сеткой и смелым центром, а затем сохраните готовый брендбук в PDF через печать браузера.
+            </p>
+          </div>
+
+          <div
+            id="layout-switcher"
+            class="layout-switcher"
+            role="group"
+            aria-label="Выбор композиции макетов"
+          ></div>
+
+          <div class="mockups-stage">
+            <div class="mockup-wrapper">
+              <p class="mockup-caption">Учебный постер (формат 3:4)</p>
+              <div id="live-poster-slot"></div>
+            </div>
+            <div class="mockup-wrapper">
+              <p class="mockup-caption">Карточка для соцсетей (формат 1:1)</p>
+              <div id="live-social-slot"></div>
+            </div>
+          </div>
+        </div>
+
+        <article id="final-brandbook" class="final-brandbook" aria-label="Итоговый брендбук">
+          <header class="final-header">
+            <div>
+              <p class="final-doc-label">Итоговый брендбук · Версия для печати и PDF</p>
+              <h2 id="final-brand-title" class="final-brand-title">Бердянск</h2>
+              <p id="final-brand-slogan" class="final-brand-slogan">Море ближе, чем кажется</p>
+            </div>
+
+            <div class="header-actions no-print">
+              <button type="button" class="btn btn-outline" data-action="reset-demo">
+                Сбросить к демо
+              </button>
+              <button type="button" class="btn btn-primary" data-action="print-pdf">
+                Печать / Сохранить PDF
+              </button>
+            </div>
+          </header>
+
+          <section class="final-section">
+            <h3>1. Бриф и позиционирование</h3>
+            <dl id="final-brief-grid" class="summary-grid"></dl>
+          </section>
+
+          <section class="final-section">
+            <h3>2. Фирменная палитра</h3>
+            <p id="final-palette-info" style="margin: 0;"></p>
+            <div id="final-palette-swatches" class="final-swatches"></div>
+          </section>
+
+          <section class="final-section">
+            <h3>3. Типографика</h3>
+            <p id="final-type-info" style="margin: 0;"></p>
+            <p id="final-type-sample" class="final-type-sample"></p>
+          </section>
+
+          <section class="final-section">
+            <h3>4. Примеры применения на носителях</h3>
+            <div class="final-mockups-grid">
+              <div class="mockup-wrapper">
+                <p class="mockup-caption">Постер</p>
+                <div id="final-poster-slot"></div>
+              </div>
+              <div class="mockup-wrapper">
+                <p class="mockup-caption">Карточка соцсетей</p>
+                <div id="final-social-slot"></div>
+              </div>
+            </div>
+          </section>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="container footer-inner">
+      <span>Учебный интерактивный брендбук · HTML, CSS, ванильный JS (ES-модули)</span>
+      <span>Сохранение PDF выполняется в диалоге печати браузера («Сохранить как PDF»).</span>
+    </div>
+  </footer>
+
+  <script>
+    if (window.location.protocol === 'file:') {
+      var banner = document.getElementById('file-protocol-warning');
+      if (banner) banner.hidden = false;
+    }
+  </script>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
